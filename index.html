@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eloah Ange Bifamie | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --red: #e32636;
+    --dark-red: #710b17;
+    --black: #090909;
+    --grey: #171717;
+    --white: #f4f0e9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.8)),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(255,255,255,.025) 4px
+        );
+    pointer-events: none;
+    z-index: -1;
+}
+
+header {
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(227,38,54,.35);
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+nav button:hover,
+nav button.active {
+    color: var(--red);
+}
+
+main {
+    width: 86%;
+    max-width: 1350px;
+    margin: auto;
+    min-height: calc(100vh - 85px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 60px 0 100px;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 760px;
+    animation: appear .65s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--red);
+    letter-spacing: 5px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(55px, 8vw, 105px);
+    line-height: .95;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    display: block;
+    color: var(--red);
+}
+
+h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(45px, 6vw, 70px);
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.description {
+    font-size: 21px;
+    color: #aaa;
+    max-width: 550px;
+    line-height: 1.5;
+}
+
+.red-line {
+    width: 90px;
+    height: 4px;
+    background: var(--red);
+    margin: 30px 0;
+    box-shadow: 0 0 15px var(--red);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    border: 1px solid var(--red);
+    background: var(--red);
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: transparent;
+    box-shadow: 0 0 20px rgba(227,38,54,.5);
+    transform: translateY(-3px);
+}
+
+/* IMAGE DE REVY */
+
+.revy {
+    position: fixed;
+    right: 3%;
+    bottom: 0;
+    height: min(76vh, 700px);
+    width: min(38vw, 470px);
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 0 25px rgba(180,0,20,.25));
+    animation: idle 4s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes idle {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+.revy.action {
+    animation: action .65s ease;
+}
+
+@keyframes action {
+    0% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-12px) rotate(-3deg); }
+    55% { transform: translateX(7px) rotate(2deg); }
+    100% { transform: translateX(0) rotate(0); }
+}
+
+.revy.reload {
+    animation: reloadPose .9s ease;
+}
+
+@keyframes reloadPose {
+    0% { transform: translateY(0) rotate(0); }
+    30% { transform: translateY(-18px) rotate(-5deg); }
+    60% { transform: translateY(5px) rotate(3deg); }
+    100% { transform: translateY(0) rotate(0); }
+}
+
+/* TRAÎNÉE LUMINEUSE DE TRANSITION */
+
+.trail {
+    position: fixed;
+    z-index: 20;
+    right: 30vw;
+    bottom: 43vh;
+    height: 4px;
+    width: 15px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 12px 5px var(--red);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.trail.fly {
+    animation: fly .55s ease-out;
+}
+
+@keyframes fly {
+    0% {
+        opacity: 0;
+        transform: translateX(0) scaleX(.5);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translateX(-70vw) scaleX(8);
+    }
+}
+
+/* CARTES */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(25,25,25,.92);
+    border: 1px solid #333;
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--red);
+    transform: translateY(-6px);
+}
+
+.card h3 {
+    color: var(--red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 17px;
+}
+
+/* CHARGEUR DES COMPÉTENCES */
+
+.magazine-area {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 25px;
+}
+
+.magazine {
+    width: 260px;
+    min-height: 250px;
+    background: linear-gradient(145deg, #242424, #080808);
+    border: 2px solid #555;
+    border-top: 5px solid var(--red);
+    padding: 20px;
+    transform: rotate(-5deg);
+    box-shadow: 12px 15px 25px #000;
+    animation: magazineFloat 3s ease-in-out infinite;
+}
+
+@keyframes magazineFloat {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-8px); }
+}
+
+.magazine h3 {
+    color: var(--red);
+    font-family: 'Oswald', sans-serif;
+    text-align: center;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.skill {
+    background: #390c12;
+    border-left: 4px solid var(--red);
+    padding: 13px;
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: 700;
+    animation: loadSkill .7s ease both;
+}
+
+.skill:nth-child(2) { animation-delay: .2s; }
+.skill:nth-child(3) { animation-delay: .4s; }
+
+@keyframes loadSkill {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline {
+    border-left: 3px solid var(--red);
+    padding-left: 25px;
+}
+
+.timeline-item {
+    margin-bottom: 30px;
+}
+
+.timeline-item h3 {
+    font-size: 25px;
+    color: var(--red);
+}
+
+.timeline-item p {
+    color: #aaa;
+    font-size: 18px;
+}
+
+.contact-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    header {
+        height: auto;
+        padding: 20px 5%;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    nav button {
+        font-size: 15px;
+    }
+
+    main {
+        width: 90%;
+        padding: 55px 0 280px;
+        align-items: flex-start;
+    }
+
+    .revy {
+        height: 38vh;
+        width: 55vw;
+        right: -5%;
+        opacity: .8;
+    }
+
+    h1 {
+        font-size: clamp(48px, 13vw, 78px);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .magazine-area {
+        flex-wrap: wrap;
+    }
+
+    .screen {
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">E.A.B</div>
+
+    <nav>
+        <button class="active" data-page="home">Accueil</button>
+        <button data-page="projects">Projets</button>
+        <button data-page="formation">Formation</button>
+        <button data-page="skills">Compétences</button>
+        <button data-page="contact">Contact</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ACCUEIL -->
+    <section class="screen active" id="home">
+        <p class="eyebrow">WELCOME TO MY WORLD</p>
+
+        <h1>
+            Eloah Ange
+            <span>Bifamie</span>
+        </h1>
+
+        <div class="red-line"></div>
+
+        <p class="description">
+            Étudiant en informatique, passionné par la technologie,
+            le développement et la création de projets.
+        </p>
+
+        <button class="btn" onclick="navigate('projects')">
+            Découvrir mes projets
+        </button>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="screen" id="projects">
+        <p class="eyebrow">01 / MY WORK</p>
+        <h2>Mes projets<span style="color:var(--red)">.</span></h2>
+
+        <div class="cards">
+            <article class="card">
+                <h3>Projet Python</h3>
+                <p>Présentation de mes futurs projets réalisés en Python.</p>
+            </article>
+
+            <article class="card">
+                <h3>Projet Visual Studio</h3>
+                <p>Mes travaux et réalisations avec Visual Studio.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="screen" id="formation">
+        <p class="eyebrow">02 / MY EDUCATION</p>
+        <h2>Formation<span style="color:var(--red)">.</span></h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>BTS SIO</h3>
+                <p>Formation en informatique — informations à compléter.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Mon parcours</h3>
+                <p>Mes établissements et mes diplômes seront présentés ici.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPÉTENCES -->
+    <section class="screen" id="skills">
+        <p class="eyebrow">03 / MY SKILLS</p>
+        <h2>Compétences<span style="color:var(--red)">.</span></h2>
+
+        <p class="description">
+            Mon arsenal informatique.
+        </p>
+
+        <div class="magazine-area">
+            <div class="magazine">
+                <h3>SKILL LOADOUT</h3>
+
+                <div class="skill">Visual Studio</div>
+                <div class="skill">Python</div>
+            </div>
+
+            <p class="description" style="max-width:230px">
+                Chaque compétence représente une nouvelle capacité
+                dans mon parcours informatique.
+            </p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="screen" id="contact">
+        <p class="eyebrow">04 / GET IN TOUCH</p>
+        <h2>Contact<span style="color:var(--red)">.</span></h2>
+
+        <p class="description">
+            Envie de découvrir mon travail ou de collaborer sur un projet ?
+            Retrouvez-moi ici.
+        </p>
+
+        <div class="contact-links">
+            <a class="btn" href="mailto:ton-email@example.com">
+                M'envoyer un email
+            </a>
+
+            <a class="btn" href="https://github.com/ton-pseudo"
+               target="_blank" rel="noopener noreferrer">
+                Mon GitHub
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<!-- IMAGE DE REVY -->
+<img
+    src="revy.png"
+    alt="Illustration de Revy"
+    class="revy"
+    id="revy"
+>
+
+<!-- EFFET DE TRANSITION -->
+<div class="trail" id="trail"></div>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const screens = document.querySelectorAll(".screen");
+const revy = document.getElementById("revy");
+const trail = document.getElementById("trail");
+
+let currentPage = "home";
+
+function navigate(page) {
+
+    if (page === currentPage) return;
+
+    // Animation lumineuse
+    trail.classList.remove("fly");
+    void trail.offsetWidth;
+    trail.classList.add("fly");
+
+    // Animation de Revy
+    revy.classList.remove("action", "reload");
+    void revy.offsetWidth;
+
+    if (page === "skills") {
+        revy.classList.add("reload");
+    } else {
+        revy.classList.add("action");
+    }
+
+    // Changement de rubrique
+    screens.forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    // Mise à jour du menu
+    buttons.forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.page === page
+        );
+    });
+
+    currentPage = page;
+}
+
+// Navigation
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        navigate(button.dataset.page);
+    });
+});
+</script>
+
+</body>
+</html>
