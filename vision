@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eloham Ange Bifamy | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #090b10;
+  color: #f2e8d7;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #05080de8, #05080d70),
+    radial-gradient(ellipse at 75% 30%, #9d2925, #34302c 45%, #101316 80%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090b10, transparent 55%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: #e8b65b;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(55px, 8vw, 110px);
+  line-height: .95;
+  text-transform: uppercase;
+  text-shadow: 5px 5px #7f1e20;
+}
+
+h1 span { color: #e53935; }
+
+.intro {
+  font-size: 22px;
+  max-width: 550px;
+}
+
+.character {
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.character::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 2px solid #e8b65b88;
+  border-radius: 50%;
+  box-shadow: 0 0 80px #e5393540;
+  animation: pulse 4s infinite;
+}
+
+.revy {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px #000);
+  animation: wake 3s ease both;
+}
+
+@keyframes wake {
+  0% { opacity: 0; transform: translateY(100px) scale(.8); }
+  60% { opacity: 1; transform: translateY(-12px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); opacity: .5; }
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 18px;
+  background: #090b10ee;
+  border-bottom: 1px solid #e8b65b55;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a:hover { color: #e8b65b; }
+
+section {
+  padding: 90px max(5%, calc((100% - 1100px)/2));
+  min-height: 70vh;
+}
+
+.section-tag {
+  color: #e8b65b;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h2 {
+  font: clamp(45px, 6vw, 80px) Anton, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.story {
+  background: linear-gradient(130deg, #171b23, #0b0d12);
+}
+
+.story-card {
+  border-left: 4px solid #e53935;
+  padding: 20px;
+  background: #ffffff08;
+  font-size: 21px;
+}
+
+.skills {
+  background: linear-gradient(160deg, #10151d, #1b1113);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill {
+  border: 1px solid #e8b65b66;
+  background: linear-gradient(145deg, #222832, #11141a);
+  padding: 25px;
+  min-height: 160px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .7s;
+  font-size: 19px;
+}
+
+.skill.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill:hover {
+  border-color: #e53935;
+  transform: translateY(-8px);
+}
+
+.skill b {
+  display: block;
+  color: #e8b65b;
+  font: 25px Anton, sans-serif;
+  margin-bottom: 12px;
+}
+
+.mission {
+  background: linear-gradient(120deg, #090b10, #241312);
+}
+
+.mission-box {
+  padding: 30px;
+  border: 1px solid #e8b65b88;
+  background: #080a10cc;
+  max-width: 750px;
+  font-size: 21px;
+}
+
+.music {
+  background: #12151c;
+  text-align: center;
+  min-height: auto;
+}
+
+.music-panel {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #e8b65b66;
+  background: #090b10;
+}
+
+.btn {
+  padding: 14px 22px;
+  border: 1px solid #e8b65b;
+  background: #111720;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: .25s;
+  margin: 5px;
+}
+
+.btn.primary {
+  background: #e53935;
+  border-color: #e53935;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #e5393550;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flash.active { animation: flash .22s; }
+
+@keyframes flash {
+  from { opacity: .8; }
+  to { opacity: 0; }
+}
+
+.pop {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(.2);
+  font: clamp(60px, 12vw, 130px) Anton, sans-serif;
+  color: #e8b65b;
+  -webkit-text-stroke: 2px #111;
+  text-shadow: 7px 7px #e53935;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pop.active { animation: pow .55s; }
+
+@keyframes pow {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.2) rotate(-12deg); }
+  35% { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(5deg); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.4) rotate(10deg); }
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aa9e8d;
+}
+
+@media(max-width:760px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .character { min-height: 350px; }
+  .revy { max-height: 45vh; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:460px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+<div class="pop" id="pop">POW!</div>
+
+<header class="hero" id="accueil">
+  <div class="hero-inner">
+
+    <div>
+      <div class="eyebrow">PORTFOLIO PERSONNEL</div>
+
+      <h1>
+        Eloham Ange
+        <span>Bifamy</span>
+      </h1>
+
+      <p class="intro">
+        Bienvenue dans mon univers.
+        Entre créativité, informatique et esprit d'équipe,
+        découvre mon portfolio.
+      </p>
+
+      <button class="btn primary" onclick="goTo('competences')">
+        Entrer dans le dossier
+      </button>
+
+      <button class="btn" onclick="soundPow()">
+        Tester le son
+      </button>
+    </div>
+
+    <div class="character">
+      <img
+        class="revy"
+        src="téléchargement%20(2).png"
+        alt="Revy"
+      >
+    </div>
+
+  </div>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#histoire">À propos</a>
+  <a href="#competences">Compétences</a>
+  <a href="#mission">Projet</a>
+  <a href="#musique">Musique</a>
+</nav>
+
+<section class="story" id="histoire">
+  <div class="section-tag">01 / LE DOSSIER</div>
+  <h2>À propos de moi</h2>
+
+  <div class="story-card">
+    <p><b>Nom :</b> Eloham Ange Bifamy</p>
+    <p><b>Passion :</b> Informatique et numérique</p>
+    <p><b>Objectif :</b> apprendre, créer et progresser.</p>
+  </div>
+</section>
+
+<section class="skills" id="competences">
+  <div class="section-tag">02 / COMPÉTENCES</div>
+  <h2>Mes compétences</h2>
+
+  <p>
+    Revy part chercher Rock...
+    Pendant ce temps, découvre les compétences du dossier.
+  </p>
+
+  <div class="skills-grid">
+
+    <article class="skill">
+      <b>01 — HTML</b>
+      Créer la structure d'une page web.
+    </article>
+
+    <article class="skill">
+      <b>02 — CSS</b>
+      Mettre en forme un site et créer des animations.
+    </article>
+
+    <article class="skill">
+      <b>03 — JavaScript</b>
+      Rendre une page interactive.
+    </article>
+
+    <article class="skill">
+      <b>04 — Python</b>
+      Découvrir la programmation et les algorithmes.
+    </article>
+
+    <article class="skill">
+      <b>05 — Créativité</b>
+      Imaginer des interfaces originales.
+    </article>
+
+    <article class="skill">
+      <b>06 — Travail d'équipe</b>
+      Partager des idées et avancer ensemble.
+    </article>
+
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="section-tag">03 / MISSION SPÉCIALE</div>
+  <h2>Mission suivante</h2>
+
+  <div class="mission-box">
+    <p>
+      Rock a reçu le dossier.
+      Une nouvelle mission commence !
+    </p>
+
+    <button class="btn primary" onclick="acceptMission()">
+      Accepter la mission
+    </button>
+
+    <p id="missionText">En attente de validation...</p>
+  </div>
+</section>
+
+<section class="music" id="musique">
+  <div class="section-tag">04 / BANDE-SON</div>
+  <h2>Ambiance musicale</h2>
+
+  <div class="music-panel">
+    <p>Travis Scott — lecteur Spotify officiel</p>
+
+    <iframe
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/artist/0Y5tJX1MQlPlqiwlOH1tJY"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p>
+      La lecture dépend des réglages Spotify
+      et nécessite une connexion internet.
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 — Eloham Ange Bifamy
+</footer>
+
+<script>
+function goTo(id) {
+  soundPow();
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function soundPow() {
+  const flash = document.getElementById('flash');
+  const pop = document.getElementById('pop');
+
+  flash.classList.remove('active');
+  pop.classList.remove('active');
+
+  void flash.offsetWidth;
+
+  flash.classList.add('active');
+  pop.classList.add('active');
+
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(190, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + .13);
+
+    gain.gain.setValueAtTime(.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + .17);
+    osc.onended = () => ctx.close();
+
+  } catch(e) {}
+}
+
+function acceptMission() {
+  soundPow();
+  document.getElementById('missionText').textContent =
+    'MISSION ACCEPTÉE — Le projet est en préparation !';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: .18 });
+
+document.querySelectorAll('.skill').forEach((el, i) => {
+  el.style.transitionDelay = (i * .09) + 's';
+  observer.observe(el);
+});
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', soundPow);
+});
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eloham Ange Bifamy | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #090b10;
+  color: #f2e8d7;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #05080de8, #05080d70),
+    radial-gradient(ellipse at 75% 30%, #9d2925, #34302c 45%, #101316 80%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090b10, transparent 55%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: #e8b65b;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(55px, 8vw, 110px);
+  line-height: .95;
+  text-transform: uppercase;
+  text-shadow: 5px 5px #7f1e20;
+}
+
+h1 span { color: #e53935; }
+
+.intro {
+  font-size: 22px;
+  max-width: 550px;
+}
+
+.character {
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.character::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 2px solid #e8b65b88;
+  border-radius: 50%;
+  box-shadow: 0 0 80px #e5393540;
+  animation: pulse 4s infinite;
+}
+
+.revy {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px #000);
+  animation: wake 3s ease both;
+}
+
+@keyframes wake {
+  0% { opacity: 0; transform: translateY(100px) scale(.8); }
+  60% { opacity: 1; transform: translateY(-12px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); opacity: .5; }
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 18px;
+  background: #090b10ee;
+  border-bottom: 1px solid #e8b65b55;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a:hover { color: #e8b65b; }
+
+section {
+  padding: 90px max(5%, calc((100% - 1100px)/2));
+  min-height: 70vh;
+}
+
+.section-tag {
+  color: #e8b65b;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h2 {
+  font: clamp(45px, 6vw, 80px) Anton, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.story {
+  background: linear-gradient(130deg, #171b23, #0b0d12);
+}
+
+.story-card {
+  border-left: 4px solid #e53935;
+  padding: 20px;
+  background: #ffffff08;
+  font-size: 21px;
+}
+
+.skills {
+  background: linear-gradient(160deg, #10151d, #1b1113);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill {
+  border: 1px solid #e8b65b66;
+  background: linear-gradient(145deg, #222832, #11141a);
+  padding: 25px;
+  min-height: 160px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .7s;
+  font-size: 19px;
+}
+
+.skill.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill:hover {
+  border-color: #e53935;
+  transform: translateY(-8px);
+}
+
+.skill b {
+  display: block;
+  color: #e8b65b;
+  font: 25px Anton, sans-serif;
+  margin-bottom: 12px;
+}
+
+.mission {
+  background: linear-gradient(120deg, #090b10, #241312);
+}
+
+.mission-box {
+  padding: 30px;
+  border: 1px solid #e8b65b88;
+  background: #080a10cc;
+  max-width: 750px;
+  font-size: 21px;
+}
+
+.music {
+  background: #12151c;
+  text-align: center;
+  min-height: auto;
+}
+
+.music-panel {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #e8b65b66;
+  background: #090b10;
+}
+
+.btn {
+  padding: 14px 22px;
+  border: 1px solid #e8b65b;
+  background: #111720;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: .25s;
+  margin: 5px;
+}
+
+.btn.primary {
+  background: #e53935;
+  border-color: #e53935;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #e5393550;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flash.active { animation: flash .22s; }
+
+@keyframes flash {
+  from { opacity: .8; }
+  to { opacity: 0; }
+}
+
+.pop {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(.2);
+  font: clamp(60px, 12vw, 130px) Anton, sans-serif;
+  color: #e8b65b;
+  -webkit-text-stroke: 2px #111;
+  text-shadow: 7px 7px #e53935;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pop.active { animation: pow .55s; }
+
+@keyframes pow {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.2) rotate(-12deg); }
+  35% { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(5deg); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.4) rotate(10deg); }
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aa9e8d;
+}
+
+@media(max-width:760px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .character { min-height: 350px; }
+  .revy { max-height: 45vh; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:460px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+<div class="pop" id="pop">POW!</div>
+
+<header class="hero" id="accueil">
+  <div class="hero-inner">
+
+    <div>
+      <div class="eyebrow">PORTFOLIO PERSONNEL</div>
+
+      <h1>
+        Eloham Ange
+        <span>Bifamy</span>
+      </h1>
+
+      <p class="intro">
+        Bienvenue dans mon univers.
+        Entre créativité, informatique et esprit d'équipe,
+        découvre mon portfolio.
+      </p>
+
+      <button class="btn primary" onclick="goTo('competences')">
+        Entrer dans le dossier
+      </button>
+
+      <button class="btn" onclick="soundPow()">
+        Tester le son
+      </button>
+    </div>
+
+    <div class="character">
+      <img
+        class="revy"
+        src="téléchargement%20(2).png"
+        alt="Revy"
+      >
+    </div>
+
+  </div>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#histoire">À propos</a>
+  <a href="#competences">Compétences</a>
+  <a href="#mission">Projet</a>
+  <a href="#musique">Musique</a>
+</nav>
+
+<section class="story" id="histoire">
+  <div class="section-tag">01 / LE DOSSIER</div>
+  <h2>À propos de moi</h2>
+
+  <div class="story-card">
+    <p><b>Nom :</b> Eloham Ange Bifamy</p>
+    <p><b>Passion :</b> Informatique et numérique</p>
+    <p><b>Objectif :</b> apprendre, créer et progresser.</p>
+  </div>
+</section>
+
+<section class="skills" id="competences">
+  <div class="section-tag">02 / COMPÉTENCES</div>
+  <h2>Mes compétences</h2>
+
+  <p>
+    Revy part chercher Rock...
+    Pendant ce temps, découvre les compétences du dossier.
+  </p>
+
+  <div class="skills-grid">
+
+    <article class="skill">
+      <b>01 — HTML</b>
+      Créer la structure d'une page web.
+    </article>
+
+    <article class="skill">
+      <b>02 — CSS</b>
+      Mettre en forme un site et créer des animations.
+    </article>
+
+    <article class="skill">
+      <b>03 — JavaScript</b>
+      Rendre une page interactive.
+    </article>
+
+    <article class="skill">
+      <b>04 — Python</b>
+      Découvrir la programmation et les algorithmes.
+    </article>
+
+    <article class="skill">
+      <b>05 — Créativité</b>
+      Imaginer des interfaces originales.
+    </article>
+
+    <article class="skill">
+      <b>06 — Travail d'équipe</b>
+      Partager des idées et avancer ensemble.
+    </article>
+
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="section-tag">03 / MISSION SPÉCIALE</div>
+  <h2>Mission suivante</h2>
+
+  <div class="mission-box">
+    <p>
+      Rock a reçu le dossier.
+      Une nouvelle mission commence !
+    </p>
+
+    <button class="btn primary" onclick="acceptMission()">
+      Accepter la mission
+    </button>
+
+    <p id="missionText">En attente de validation...</p>
+  </div>
+</section>
+
+<section class="music" id="musique">
+  <div class="section-tag">04 / BANDE-SON</div>
+  <h2>Ambiance musicale</h2>
+
+  <div class="music-panel">
+    <p>Travis Scott — lecteur Spotify officiel</p>
+
+    <iframe
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/artist/0Y5tJX1MQlPlqiwlOH1tJY"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p>
+      La lecture dépend des réglages Spotify
+      et nécessite une connexion internet.
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 — Eloham Ange Bifamy
+</footer>
+
+<script>
+function goTo(id) {
+  soundPow();
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function soundPow() {
+  const flash = document.getElementById('flash');
+  const pop = document.getElementById('pop');
+
+  flash.classList.remove('active');
+  pop.classList.remove('active');
+
+  void flash.offsetWidth;
+
+  flash.classList.add('active');
+  pop.classList.add('active');
+
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(190, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + .13);
+
+    gain.gain.setValueAtTime(.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + .17);
+    osc.onended = () => ctx.close();
+
+  } catch(e) {}
+}
+
+function acceptMission() {
+  soundPow();
+  document.getElementById('missionText').textContent =
+    'MISSION ACCEPTÉE — Le projet est en préparation !';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: .18 });
+
+document.querySelectorAll('.skill').forEach((el, i) => {
+  el.style.transitionDelay = (i * .09) + 's';
+  observer.observe(el);
+});
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', soundPow);
+});
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eloham Ange Bifamy | Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #090b10;
+  color: #f2e8d7;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #05080de8, #05080d70),
+    radial-gradient(ellipse at 75% 30%, #9d2925, #34302c 45%, #101316 80%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090b10, transparent 55%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 92%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: #e8b65b;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+h1 {
+  font-family: Anton, sans-serif;
+  font-size: clamp(55px, 8vw, 110px);
+  line-height: .95;
+  text-transform: uppercase;
+  text-shadow: 5px 5px #7f1e20;
+}
+
+h1 span { color: #e53935; }
+
+.intro {
+  font-size: 22px;
+  max-width: 550px;
+}
+
+.character {
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.character::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 2px solid #e8b65b88;
+  border-radius: 50%;
+  box-shadow: 0 0 80px #e5393540;
+  animation: pulse 4s infinite;
+}
+
+.revy {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px #000);
+  animation: wake 3s ease both;
+}
+
+@keyframes wake {
+  0% { opacity: 0; transform: translateY(100px) scale(.8); }
+  60% { opacity: 1; transform: translateY(-12px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); opacity: .5; }
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 18px;
+  background: #090b10ee;
+  border-bottom: 1px solid #e8b65b55;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a:hover { color: #e8b65b; }
+
+section {
+  padding: 90px max(5%, calc((100% - 1100px)/2));
+  min-height: 70vh;
+}
+
+.section-tag {
+  color: #e8b65b;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h2 {
+  font: clamp(45px, 6vw, 80px) Anton, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.story {
+  background: linear-gradient(130deg, #171b23, #0b0d12);
+}
+
+.story-card {
+  border-left: 4px solid #e53935;
+  padding: 20px;
+  background: #ffffff08;
+  font-size: 21px;
+}
+
+.skills {
+  background: linear-gradient(160deg, #10151d, #1b1113);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill {
+  border: 1px solid #e8b65b66;
+  background: linear-gradient(145deg, #222832, #11141a);
+  padding: 25px;
+  min-height: 160px;
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .7s;
+  font-size: 19px;
+}
+
+.skill.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill:hover {
+  border-color: #e53935;
+  transform: translateY(-8px);
+}
+
+.skill b {
+  display: block;
+  color: #e8b65b;
+  font: 25px Anton, sans-serif;
+  margin-bottom: 12px;
+}
+
+.mission {
+  background: linear-gradient(120deg, #090b10, #241312);
+}
+
+.mission-box {
+  padding: 30px;
+  border: 1px solid #e8b65b88;
+  background: #080a10cc;
+  max-width: 750px;
+  font-size: 21px;
+}
+
+.music {
+  background: #12151c;
+  text-align: center;
+  min-height: auto;
+}
+
+.music-panel {
+  max-width: 700px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid #e8b65b66;
+  background: #090b10;
+}
+
+.btn {
+  padding: 14px 22px;
+  border: 1px solid #e8b65b;
+  background: #111720;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: .25s;
+  margin: 5px;
+}
+
+.btn.primary {
+  background: #e53935;
+  border-color: #e53935;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #e5393550;
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flash.active { animation: flash .22s; }
+
+@keyframes flash {
+  from { opacity: .8; }
+  to { opacity: 0; }
+}
+
+.pop {
+  position: fixed;
+  z-index: 31;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%) scale(.2);
+  font: clamp(60px, 12vw, 130px) Anton, sans-serif;
+  color: #e8b65b;
+  -webkit-text-stroke: 2px #111;
+  text-shadow: 7px 7px #e53935;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pop.active { animation: pow .55s; }
+
+@keyframes pow {
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.2) rotate(-12deg); }
+  35% { opacity: 1; transform: translate(-50%,-50%) scale(1.15) rotate(5deg); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.4) rotate(10deg); }
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #aa9e8d;
+}
+
+@media(max-width:760px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .character { min-height: 350px; }
+  .revy { max-height: 45vh; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:460px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flash" id="flash"></div>
+<div class="pop" id="pop">POW!</div>
+
+<header class="hero" id="accueil">
+  <div class="hero-inner">
+
+    <div>
+      <div class="eyebrow">PORTFOLIO PERSONNEL</div>
+
+      <h1>
+        Eloham Ange
+        <span>Bifamy</span>
+      </h1>
+
+      <p class="intro">
+        Bienvenue dans mon univers.
+        Entre créativité, informatique et esprit d'équipe,
+        découvre mon portfolio.
+      </p>
+
+      <button class="btn primary" onclick="goTo('competences')">
+        Entrer dans le dossier
+      </button>
+
+      <button class="btn" onclick="soundPow()">
+        Tester le son
+      </button>
+    </div>
+
+    <div class="character">
+      <img
+        class="revy"
+        src="téléchargement%20(2).png"
+        alt="Revy"
+      >
+    </div>
+
+  </div>
+</header>
+
+<nav>
+  <a href="#accueil">Accueil</a>
+  <a href="#histoire">À propos</a>
+  <a href="#competences">Compétences</a>
+  <a href="#mission">Projet</a>
+  <a href="#musique">Musique</a>
+</nav>
+
+<section class="story" id="histoire">
+  <div class="section-tag">01 / LE DOSSIER</div>
+  <h2>À propos de moi</h2>
+
+  <div class="story-card">
+    <p><b>Nom :</b> Eloham Ange Bifamy</p>
+    <p><b>Passion :</b> Informatique et numérique</p>
+    <p><b>Objectif :</b> apprendre, créer et progresser.</p>
+  </div>
+</section>
+
+<section class="skills" id="competences">
+  <div class="section-tag">02 / COMPÉTENCES</div>
+  <h2>Mes compétences</h2>
+
+  <p>
+    Revy part chercher Rock...
+    Pendant ce temps, découvre les compétences du dossier.
+  </p>
+
+  <div class="skills-grid">
+
+    <article class="skill">
+      <b>01 — HTML</b>
+      Créer la structure d'une page web.
+    </article>
+
+    <article class="skill">
+      <b>02 — CSS</b>
+      Mettre en forme un site et créer des animations.
+    </article>
+
+    <article class="skill">
+      <b>03 — JavaScript</b>
+      Rendre une page interactive.
+    </article>
+
+    <article class="skill">
+      <b>04 — Python</b>
+      Découvrir la programmation et les algorithmes.
+    </article>
+
+    <article class="skill">
+      <b>05 — Créativité</b>
+      Imaginer des interfaces originales.
+    </article>
+
+    <article class="skill">
+      <b>06 — Travail d'équipe</b>
+      Partager des idées et avancer ensemble.
+    </article>
+
+  </div>
+</section>
+
+<section class="mission" id="mission">
+  <div class="section-tag">03 / MISSION SPÉCIALE</div>
+  <h2>Mission suivante</h2>
+
+  <div class="mission-box">
+    <p>
+      Rock a reçu le dossier.
+      Une nouvelle mission commence !
+    </p>
+
+    <button class="btn primary" onclick="acceptMission()">
+      Accepter la mission
+    </button>
+
+    <p id="missionText">En attente de validation...</p>
+  </div>
+</section>
+
+<section class="music" id="musique">
+  <div class="section-tag">04 / BANDE-SON</div>
+  <h2>Ambiance musicale</h2>
+
+  <div class="music-panel">
+    <p>Travis Scott — lecteur Spotify officiel</p>
+
+    <iframe
+      style="border-radius:12px"
+      src="https://open.spotify.com/embed/artist/0Y5tJX1MQlPlqiwlOH1tJY"
+      width="100%"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+    </iframe>
+
+    <p>
+      La lecture dépend des réglages Spotify
+      et nécessite une connexion internet.
+    </p>
+  </div>
+</section>
+
+<footer>
+  © 2026 — Eloham Ange Bifamy
+</footer>
+
+<script>
+function goTo(id) {
+  soundPow();
+  document.getElementById(id).scrollIntoView({
+    behavior: 'smooth'
+  });
+}
+
+function soundPow() {
+  const flash = document.getElementById('flash');
+  const pop = document.getElementById('pop');
+
+  flash.classList.remove('active');
+  pop.classList.remove('active');
+
+  void flash.offsetWidth;
+
+  flash.classList.add('active');
+  pop.classList.add('active');
+
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(190, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + .13);
+
+    gain.gain.setValueAtTime(.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .16);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+    osc.stop(ctx.currentTime + .17);
+    osc.onended = () => ctx.close();
+
+  } catch(e) {}
+}
+
+function acceptMission() {
+  soundPow();
+  document.getElementById('missionText').textContent =
+    'MISSION ACCEPTÉE — Le projet est en préparation !';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: .18 });
+
+document.querySelectorAll('.skill').forEach((el, i) => {
+  el.style.transitionDelay = (i * .09) + 's';
+  observer.observe(el);
+});
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', soundPow);
+});
+</script>
+
+</body>
+</html>
+
